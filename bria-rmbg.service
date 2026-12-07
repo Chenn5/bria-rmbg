@@ -1,0 +1,21 @@
+[Unit]
+Description=BRIA RMBG background removal service
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=bria-rmbg
+Group=bria-rmbg
+WorkingDirectory=/opt/bria-rmbg
+EnvironmentFile=/opt/bria-rmbg/.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/bria-rmbg/.venv/bin/uvicorn app:app --host 0.0.0.0 --port ${PORT} --workers 1 --no-proxy-headers
+Restart=on-failure
+RestartSec=3s
+UMask=0077
+PrivateTmp=true
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

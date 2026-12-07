@@ -1,0 +1,1343 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e9f1ff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>凯伊的香蕉苹果</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      /* Typography */
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+      /* Palette - Light Liquid Glass */
+      --bg-base: #eef4ff;
+      --ink: #0f172a;
+      --ink-secondary: #334155;
+      --muted: #5b6b84;
+      --accent: #007aff;
+      --accent-2: #5856d6;
+      --accent-hover: #0066d6;
+      --accent-glow: rgba(0, 122, 255, 0.34);
+      --danger: #d92d4b;
+      --danger-bg: rgba(255, 59, 48, 0.12);
+      --success: #0f8a5f;
+      --success-bg: rgba(52, 199, 89, 0.14);
+
+      /* Glass Surfaces */
+      --glass-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.66) 0%, rgba(255, 255, 255, 0.36) 100%);
+      --glass-bg-strong: linear-gradient(155deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.50) 100%);
+      --glass-bg-subtle: rgba(255, 255, 255, 0.42);
+      --glass-bg-hover: rgba(255, 255, 255, 0.66);
+      --glass-border: rgba(255, 255, 255, 0.72);
+      --glass-border-soft: rgba(255, 255, 255, 0.48);
+      --glass-divider: rgba(15, 23, 42, 0.08);
+      --glass-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.92), inset 1px 0 0 0 rgba(255, 255, 255, 0.60), inset 0 -1px 0 0 rgba(255, 255, 255, 0.32);
+      --glass-shadow: 0 24px 60px -20px rgba(24, 46, 94, 0.18), 0 6px 20px -6px rgba(24, 46, 94, 0.09);
+      --glass-shadow-sm: 0 10px 28px -10px rgba(24, 46, 94, 0.15), 0 2px 8px -2px rgba(24, 46, 94, 0.07);
+      --specular: rgba(255, 255, 255, 0.62);
+
+      /* Inputs & Stage */
+      --input-bg: rgba(255, 255, 255, 0.56);
+      --input-border: rgba(15, 23, 42, 0.10);
+      --stage-border: rgba(255, 255, 255, 0.72);
+      --stage-shadow: inset 0 2px 10px rgba(15, 23, 42, 0.06), 0 1px 0 rgba(255, 255, 255, 0.72);
+      --board: repeating-conic-gradient(rgba(182, 196, 218, 0.42) 0 25%, rgba(255, 255, 255, 0.78) 0 50%) 0 0 / 20px 20px;
+
+      /* Ambient Orbs */
+      --orb-1: rgba(96, 178, 255, 0.58);
+      --orb-2: rgba(164, 138, 255, 0.46);
+      --orb-3: rgba(102, 230, 218, 0.44);
+      --orb-4: rgba(255, 192, 166, 0.40);
+
+      /* Radii */
+      --r-card: 30px;
+      --r-stage: 22px;
+      --r-pill: 999px;
+      --r-input: 16px;
+
+      /* Spring Easing */
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+
+      font: 100%/1.5 var(--font-sans);
+      color: var(--ink);
+      background-color: var(--bg-base);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-base: #070d1a;
+        --ink: #f3f7ff;
+        --ink-secondary: #cbd5e8;
+        --muted: #93a4c0;
+        --accent: #0a84ff;
+        --accent-2: #7b79ff;
+        --accent-hover: #3399ff;
+        --accent-glow: rgba(10, 132, 255, 0.42);
+        --danger: #ff647c;
+        --danger-bg: rgba(255, 69, 58, 0.18);
+        --success: #32d74b;
+        --success-bg: rgba(48, 209, 88, 0.16);
+
+        --glass-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.05) 100%);
+        --glass-bg-strong: linear-gradient(155deg, rgba(32, 44, 70, 0.80) 0%, rgba(18, 26, 44, 0.72) 100%);
+        --glass-bg-subtle: rgba(255, 255, 255, 0.08);
+        --glass-bg-hover: rgba(255, 255, 255, 0.15);
+        --glass-border: rgba(255, 255, 255, 0.22);
+        --glass-border-soft: rgba(255, 255, 255, 0.14);
+        --glass-divider: rgba(255, 255, 255, 0.10);
+        --glass-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.34), inset 1px 0 0 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 0 rgba(255, 255, 255, 0.08);
+        --glass-shadow: 0 28px 70px -18px rgba(0, 0, 0, 0.62), 0 8px 24px -8px rgba(0, 0, 0, 0.42);
+        --glass-shadow-sm: 0 12px 30px -10px rgba(0, 0, 0, 0.50), 0 2px 10px -2px rgba(0, 0, 0, 0.32);
+        --specular: rgba(255, 255, 255, 0.18);
+
+        --input-bg: rgba(10, 16, 30, 0.48);
+        --input-border: rgba(255, 255, 255, 0.16);
+        --stage-border: rgba(255, 255, 255, 0.16);
+        --stage-shadow: inset 0 2px 14px rgba(0, 0, 0, 0.35), 0 1px 0 rgba(255, 255, 255, 0.12);
+        --board: repeating-conic-gradient(rgba(255, 255, 255, 0.09) 0 25%, rgba(12, 18, 32, 0.62) 0 50%) 0 0 / 20px 20px;
+
+        --orb-1: rgba(30, 118, 255, 0.42);
+        --orb-2: rgba(124, 77, 255, 0.36);
+        --orb-3: rgba(16, 185, 175, 0.30);
+        --orb-4: rgba(244, 114, 182, 0.24);
+      }
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { min-height: 100%; }
+    body {
+      margin: 0;
+      position: relative;
+      overflow-x: hidden;
+      background: var(--bg-base);
+      padding-bottom: max(28px, env(safe-area-inset-bottom));
+    }
+
+    /* Ambient iOS Liquid Wallpaper Backdrop */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+      background:
+        radial-gradient(120% 90% at 12% 8%, var(--orb-1), transparent 56%),
+        radial-gradient(100% 85% at 88% 14%, var(--orb-2), transparent 54%),
+        radial-gradient(95% 80% at 78% 88%, var(--orb-3), transparent 55%),
+        radial-gradient(85% 75% at 16% 86%, var(--orb-4), transparent 54%),
+        var(--bg-base);
+    }
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(72px);
+      opacity: 0.72;
+      will-change: transform;
+      animation: floatOrb 22s ease-in-out infinite alternate;
+    }
+    .ambient-orb.one {
+      width: min(56vw, 560px);
+      height: min(56vw, 560px);
+      top: -14%;
+      left: -8%;
+      background: radial-gradient(circle, var(--orb-1) 0%, transparent 70%);
+    }
+    .ambient-orb.two {
+      width: min(50vw, 500px);
+      height: min(50vw, 500px);
+      top: 10%;
+      right: -10%;
+      background: radial-gradient(circle, var(--orb-2) 0%, transparent 70%);
+      animation-duration: 28s;
+      animation-delay: -6s;
+    }
+    .ambient-orb.three {
+      width: min(46vw, 460px);
+      height: min(46vw, 460px);
+      bottom: -14%;
+      left: 28%;
+      background: radial-gradient(circle, var(--orb-3) 0%, transparent 70%);
+      animation-duration: 25s;
+      animation-delay: -11s;
+    }
+    @keyframes floatOrb {
+      0%   { transform: translate3d(0, 0, 0) scale(1); }
+      50%  { transform: translate3d(28px, -22px, 0) scale(1.06); }
+      100% { transform: translate3d(-20px, 24px, 0) scale(0.96); }
+    }
+
+    [hidden] { display: none !important; }
+    input, button, .button { font: inherit; }
+    button, .button { cursor: pointer; }
+    button:disabled { cursor: default; }
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    /* Core Liquid Glass Surface Mixin */
+    .glass-surface {
+      position: relative;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-highlight), var(--glass-shadow);
+      -webkit-backdrop-filter: blur(32px) saturate(190%);
+      backdrop-filter: blur(32px) saturate(190%);
+    }
+    .glass-surface::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(
+        600px circle at var(--mx, 22%) var(--my, 0%),
+        var(--specular),
+        transparent 52%
+      );
+      opacity: 0.45;
+      transition: opacity 0.35s var(--ease-spring);
+    }
+
+    .wrap {
+      width: min(1140px, calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    /* Floating Capsule Navigation Bar */
+    .top {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      padding: max(14px, env(safe-area-inset-top)) 0 6px;
+    }
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 62px;
+      padding: 8px 10px 8px 14px;
+      border-radius: var(--r-pill);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-highlight), var(--glass-shadow-sm);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      backdrop-filter: blur(28px) saturate(190%);
+    }
+    .identity, .access, .passbox, .actions, .buttons, .panel-head, .file-info {
+      display: flex;
+      align-items: center;
+    }
+    .identity { gap: 11px; min-width: 0; }
+    .mark {
+      position: relative;
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #2997ff 0%, #007aff 48%, #5856d6 100%);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.72), 0 6px 16px -4px var(--accent-glow);
+    }
+    .mark svg { width: 21px; height: 21px; color: #fff; filter: drop-shadow(0 1px 2px rgba(0, 20, 60, 0.25)); }
+    .brand {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .model {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--r-pill);
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--glass-border-soft);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      color: var(--ink-secondary);
+      font: 500 0.74rem/1.2 var(--font-mono);
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+    .model::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #30d158;
+      box-shadow: 0 0 8px rgba(48, 209, 88, 0.75);
+    }
+
+    .access { gap: 8px; font-size: 0.875rem; flex: none; }
+
+    /* Buttons */
+    .button {
+      position: relative;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 7px;
+      border-radius: var(--r-pill);
+      font-weight: 600;
+      line-height: 1.25;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 0.22s var(--ease-spring), background-color 0.2s ease, box-shadow 0.25s ease, opacity 0.2s ease;
+    }
+    .button:active:not(:disabled) { transform: scale(0.96); }
+    .button svg { width: 16px; height: 16px; flex: none; }
+
+    .quiet {
+      padding: 9px 15px;
+      color: var(--ink);
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--glass-border-soft);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 2px 8px -2px rgba(15, 23, 42, 0.08);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+    }
+    .quiet:hover:not(:disabled) {
+      background: var(--glass-bg-hover);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 6px 16px -4px rgba(15, 23, 42, 0.12);
+    }
+
+    .primary {
+      padding: 12px 24px;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      background: linear-gradient(180deg, #2b95ff 0%, var(--accent) 55%, #0062e6 100%);
+      box-shadow:
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.55),
+        inset 0 -1px 0 rgba(0, 40, 120, 0.22),
+        0 10px 26px -8px var(--accent-glow),
+        0 2px 6px rgba(0, 80, 200, 0.18);
+    }
+    .primary:hover:not(:disabled) {
+      filter: brightness(1.06);
+      box-shadow:
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.65),
+        0 14px 32px -8px var(--accent-glow),
+        0 4px 10px rgba(0, 80, 200, 0.22);
+    }
+    .primary:disabled {
+      color: var(--muted);
+      background: var(--glass-bg-subtle);
+      border-color: var(--glass-border-soft);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      opacity: 0.78;
+    }
+
+    #download.primary {
+      background: linear-gradient(180deg, #34d36a 0%, #16a34a 100%);
+      box-shadow:
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.52),
+        0 10px 26px -8px rgba(22, 163, 74, 0.42);
+    }
+
+    .text-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 0;
+      border-radius: var(--r-pill);
+      color: var(--accent);
+      background: transparent;
+      padding: 7px 12px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background-color 0.18s ease, transform 0.18s var(--ease-spring), opacity 0.18s ease;
+    }
+    .text-button:hover:not(:disabled) { background: rgba(0, 122, 255, 0.10); }
+    .text-button:active:not(:disabled) { transform: scale(0.96); }
+    #logout.text-button { color: var(--ink-secondary); }
+    #logout.text-button:hover:not(:disabled) { color: var(--danger); background: var(--danger-bg); }
+
+    /* Session Checking Pill */
+    #sessionWait {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: fit-content;
+      margin: clamp(72px, 16vh, 140px) auto 0;
+      padding: 13px 22px;
+      border-radius: var(--r-pill);
+      color: var(--ink-secondary);
+      font-size: 0.94rem;
+      font-weight: 500;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-highlight), var(--glass-shadow-sm);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      backdrop-filter: blur(24px) saturate(180%);
+    }
+    #sessionWait::before {
+      content: "";
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      border: 2px solid rgba(0, 122, 255, 0.25);
+      border-top-color: var(--accent);
+      animation: turn 0.8s linear infinite;
+    }
+
+    /* Main Layout */
+    main { padding-block: clamp(20px, 3.6vh, 42px) 32px; }
+    h1, h2, p { margin: 0; }
+
+    .hero {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: clamp(16px, 2.4vh, 24px);
+      padding-inline: 4px;
+    }
+    h1 {
+      font-size: clamp(1.75rem, 3.4vw, 2.55rem);
+      font-weight: 760;
+      line-height: 1.14;
+      letter-spacing: -0.035em;
+    }
+    .intro {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Login Card */
+    .login-wrap {
+      width: min(430px, calc(100% - 32px));
+      margin: clamp(32px, 10vh, 104px) auto 0;
+      padding: 0;
+    }
+    .login-card {
+      padding: clamp(26px, 4.5vw, 38px);
+      border-radius: var(--r-card);
+    }
+    .login-emblem {
+      display: grid;
+      place-items: center;
+      width: 58px;
+      height: 58px;
+      margin-bottom: 18px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #2997ff 0%, #007aff 52%, #5856d6 100%);
+      box-shadow: inset 0 1px 1.5px rgba(255, 255, 255, 0.72), 0 14px 28px -8px var(--accent-glow);
+      color: #fff;
+    }
+    .login-emblem svg { width: 28px; height: 28px; }
+    .login-card h1 { font-size: 1.65rem; letter-spacing: -0.03em; }
+    .login-card p { margin: 8px 0 24px; color: var(--muted); font-size: 0.93rem; }
+    .login-card label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+    .passbox {
+      height: 50px;
+      padding-right: 6px;
+      border-radius: var(--r-input);
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 0 rgba(255, 255, 255, 0.55);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+    .passbox:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.18), inset 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .passbox input {
+      flex: 1;
+      width: 100%;
+      min-width: 0;
+      height: 100%;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      padding: 0 14px;
+      font-size: 1rem;
+      outline: 0;
+    }
+    input::placeholder { color: var(--muted); opacity: 0.8; }
+    #reveal {
+      color: var(--muted);
+      font-size: 0.82rem;
+      padding: 6px 11px;
+    }
+    #reveal:hover { color: var(--ink); background: var(--glass-bg-subtle); }
+    .login-card .primary { width: 100%; margin-top: 20px; min-height: 48px; font-size: 0.98rem; }
+    .login-card .dialog-error {
+      color: var(--danger);
+      margin: 12px 0 0;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+    .login-card .dialog-error:empty { display: none; }
+
+    /* Workspace Glass Container */
+    .work {
+      border-radius: var(--r-card);
+      padding: clamp(16px, 2.4vw, 26px);
+    }
+    .panels {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(16px, 2vw, 22px);
+    }
+    .panel {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .panel-head {
+      min-height: 36px;
+      gap: 10px;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding-inline: 4px;
+    }
+    h2 {
+      font-size: 0.98rem;
+      font-weight: 680;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+    .result-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .meta {
+      padding: 3px 9px;
+      border-radius: var(--r-pill);
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--glass-border-soft);
+      color: var(--muted);
+      font: 500 0.74rem/1.3 var(--font-mono);
+    }
+    .bg-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px;
+      border-radius: var(--r-pill);
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--glass-border-soft);
+    }
+    .bg-dot {
+      width: 18px;
+      height: 18px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1.5px solid rgba(128, 140, 160, 0.35);
+      transition: transform 0.18s var(--ease-spring), border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .bg-dot:hover { transform: scale(1.12); }
+    .bg-dot[aria-pressed="true"] {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(0, 122, 255, 0.25);
+    }
+    .bg-dot[data-bg="checker"] {
+      background: repeating-conic-gradient(#a6b4ca 0 25%, #ffffff 0 50%) 0 0 / 8px 8px;
+    }
+    .bg-dot[data-bg="light"] { background: #ffffff; }
+    .bg-dot[data-bg="dark"] { background: #141923; }
+
+    /* Stage */
+    .stage {
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      aspect-ratio: 1.42;
+      max-height: clamp(220px, calc(100svh - 390px), 440px);
+      border: 1px solid var(--stage-border);
+      border-radius: var(--r-stage);
+      background: var(--board);
+      box-shadow: var(--stage-shadow);
+      transition: border-color 0.24s ease, box-shadow 0.28s ease, transform 0.24s var(--ease-spring), background 0.24s ease;
+    }
+    .stage[data-bg="light"] { background: #ffffff; }
+    .stage[data-bg="dark"] { background: #111622; }
+    .stage img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 8px;
+      animation: fadeScale 0.34s var(--ease-spring);
+    }
+    @keyframes fadeScale {
+      from { opacity: 0; transform: scale(0.97); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    /* Upload Dropzone */
+    .source { padding: 0; text-align: center; }
+    .source.empty {
+      color: var(--ink);
+      background:
+        radial-gradient(120% 100% at 50% 0%, rgba(255, 255, 255, 0.42), transparent 65%),
+        var(--glass-bg-subtle);
+      border: 1.5px dashed rgba(0, 122, 255, 0.36);
+    }
+    .source.empty:hover:not(:disabled),
+    .source.drag {
+      background:
+        radial-gradient(120% 100% at 50% 0%, rgba(0, 122, 255, 0.14), transparent 70%),
+        var(--glass-bg-hover);
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 2px rgba(0, 122, 255, 0.22), 0 12px 30px -12px var(--accent-glow);
+    }
+    .source.drag { transform: scale(0.992); }
+    .source:disabled { cursor: wait; }
+
+    .upload-prompt, .empty-result {
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+      z-index: 1;
+      padding: 16px;
+    }
+    .photo {
+      display: grid;
+      place-items: center;
+      width: 60px;
+      height: 60px;
+      margin-bottom: 16px;
+      border-radius: 18px;
+      color: var(--accent);
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-highlight), 0 12px 24px -10px rgba(0, 122, 255, 0.28);
+      transition: transform 0.28s var(--ease-spring);
+    }
+    .source.empty:hover .photo { transform: translateY(-3px) scale(1.04); }
+    .photo svg { width: 28px; height: 28px; }
+
+    .choose {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 22px;
+      border-radius: var(--r-pill);
+      color: #fff;
+      font-size: 0.92rem;
+      font-weight: 600;
+      background: linear-gradient(180deg, #2b95ff 0%, var(--accent) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.5), 0 8px 20px -6px var(--accent-glow);
+    }
+    .upload-prompt small {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 0.83rem;
+      line-height: 1.5;
+    }
+    kbd {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-secondary);
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--glass-border);
+      border-radius: 6px;
+      padding: 1px 6px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Result Placeholder & Busy Shimmer */
+    .empty-result {
+      gap: 10px;
+      padding: 16px 22px;
+      color: var(--ink-secondary);
+      border-radius: 18px;
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-highlight), var(--glass-shadow-sm);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      backdrop-filter: blur(20px) saturate(180%);
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+    .swatch {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      border: 1px solid var(--glass-border);
+      background: repeating-conic-gradient(#9fb0ca 0 25%, #ffffff 0 50%) 0 0 / 10px 10px;
+      box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.2);
+    }
+    #resultStage[aria-busy="true"]::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        115deg,
+        transparent 22%,
+        rgba(0, 122, 255, 0.16) 44%,
+        rgba(255, 255, 255, 0.38) 50%,
+        rgba(88, 86, 214, 0.16) 56%,
+        transparent 78%
+      );
+      background-size: 240% 100%;
+      animation: liquidScan 1.6s ease-in-out infinite;
+      pointer-events: none;
+    }
+    #resultStage[aria-busy="true"] .swatch {
+      background: conic-gradient(from 0deg, var(--accent), var(--accent-2), #30d158, var(--accent));
+      animation: turn 1.4s linear infinite;
+    }
+    @keyframes liquidScan {
+      0%   { background-position: 140% 0; }
+      100% { background-position: -140% 0; }
+    }
+
+    /* File Info */
+    .file-info {
+      gap: 4px;
+      overflow: hidden;
+      font-size: 0.82rem;
+      color: var(--muted);
+      min-width: 0;
+    }
+    .file-info span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 220px;
+    }
+    .file-info button { flex: none; padding: 4px 10px; font-size: 0.82rem; }
+
+    /* Action Bar */
+    .actions {
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 20px;
+      padding: 14px 16px;
+      border-radius: 20px;
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--glass-border-soft);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+    .buttons { gap: 10px; flex: none; }
+    .status {
+      margin: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink-secondary);
+      font-size: 0.92rem;
+      font-weight: 500;
+      overflow-wrap: anywhere;
+    }
+    .status::before {
+      content: "";
+      flex: none;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--muted);
+      opacity: 0.55;
+    }
+    .status[data-kind="error"], .dialog-error { color: var(--danger); }
+    .status[data-kind="error"]::before { background: var(--danger); opacity: 1; box-shadow: 0 0 8px rgba(217, 45, 75, 0.5); }
+    .status[data-kind="done"] { color: var(--success); }
+    .status[data-kind="done"]::before { background: var(--success); opacity: 1; box-shadow: 0 0 8px rgba(48, 209, 88, 0.55); }
+    .status[data-kind="busy"] { color: var(--accent); }
+    .status[data-kind="busy"]::before {
+      width: 14px;
+      height: 14px;
+      background: transparent;
+      opacity: 1;
+      border: 2px solid rgba(0, 122, 255, 0.25);
+      border-top-color: var(--accent);
+      animation: turn 0.8s linear infinite;
+    }
+    @keyframes turn { to { transform: rotate(360deg); } }
+
+    /* Liquid Glass Modal Dialog */
+    dialog {
+      width: min(440px, calc(100% - 28px));
+      padding: 24px;
+      color: var(--ink);
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--glass-border);
+      border-radius: 26px;
+      box-shadow: var(--glass-highlight), var(--glass-shadow);
+      -webkit-backdrop-filter: blur(36px) saturate(200%);
+      backdrop-filter: blur(36px) saturate(200%);
+    }
+    dialog[open] { animation: modalIn 0.28s var(--ease-spring); }
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.96); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    dialog::backdrop {
+      background: rgba(10, 18, 36, 0.34);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+    }
+    .dialog-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .dialog-head h2 { font-size: 1.18rem; font-weight: 700; }
+    .close {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--glass-border-soft);
+      border-radius: 50%;
+      background: var(--glass-bg-subtle);
+      color: var(--ink-secondary);
+      font-size: 1.25rem;
+      line-height: 1;
+      transition: background-color 0.18s ease, transform 0.18s var(--ease-spring);
+    }
+    .close:hover { background: var(--glass-bg-hover); color: var(--ink); }
+    .close:active { transform: scale(0.92); }
+    .dialog-copy {
+      color: var(--ink-secondary);
+      font-size: 0.92rem;
+      line-height: 1.65;
+    }
+    .dialog-copy code {
+      overflow-wrap: anywhere;
+      font-family: var(--font-mono);
+      font-size: 0.85em;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--glass-border-soft);
+    }
+    #tokenForm label {
+      display: block;
+      margin: 18px 0 8px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+    #newToken {
+      width: 100%;
+      height: 46px;
+      padding: 0 14px;
+      color: var(--ink);
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      border-radius: var(--r-input);
+      outline: 0;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    #newToken:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.18);
+    }
+    .dialog-error { margin-top: 10px; font-size: 0.875rem; font-weight: 500; }
+    #saveToken { width: 100%; margin-top: 18px; min-height: 46px; }
+
+    /* Touch Devices: Hide desktop keyboard paste hint */
+    @media (hover: none) and (pointer: coarse) {
+      .paste-hint { display: none; }
+    }
+
+    /* Mobile & Compact Tablet Adaptation */
+    @media (max-width: 780px) {
+      .wrap { width: min(100% - 24px, 580px); }
+      .top { padding: max(10px, env(safe-area-inset-top)) 0 4px; }
+      .bar {
+        min-height: 56px;
+        padding: 7px 8px 7px 10px;
+        border-radius: 22px;
+        gap: 10px;
+      }
+      .mark { width: 34px; height: 34px; border-radius: 10px; }
+      .brand { font-size: 0.98rem; }
+      .model { display: none; }
+      .access { gap: 4px; }
+      .quiet { padding: 8px 12px; font-size: 0.82rem; }
+      .text-button { padding: 8px 10px; font-size: 0.82rem; }
+
+      main { padding-block: 16px 24px; }
+      .hero { flex-direction: column; align-items: flex-start; margin-bottom: 14px; }
+      h1 { font-size: 1.65rem; }
+      .intro { font-size: 0.88rem; margin-top: 6px; }
+
+      .work {
+        padding: 14px;
+        border-radius: 24px;
+      }
+      .panels {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .stage {
+        aspect-ratio: 1.48;
+        max-height: 360px;
+        border-radius: 18px;
+      }
+      .file-info { max-width: 72%; }
+      .file-info span { max-width: 150px; }
+
+      .actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        margin-top: 16px;
+        padding: 14px;
+        border-radius: 18px;
+      }
+      .buttons { width: 100%; }
+      .buttons .primary {
+        width: 100%;
+        min-height: 48px;
+        font-size: 0.96rem;
+      }
+      .login-card { border-radius: 24px; padding: 24px 20px; }
+    }
+
+    @media (max-width: 390px) {
+      .quiet .btn-label { display: none; }
+      .quiet { padding: 8px 10px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ambient-orb,
+      .status[data-kind="busy"]::before,
+      #sessionWait::before,
+      #resultStage[aria-busy="true"]::after,
+      #resultStage[aria-busy="true"] .swatch,
+      .stage img,
+      dialog[open] {
+        animation: none;
+      }
+      .button, .stage, .photo, .bg-dot { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="ambient-orb one"></span>
+    <span class="ambient-orb two"></span>
+    <span class="ambient-orb three"></span>
+  </div>
+
+  <header class="top">
+    <div class="wrap">
+      <div class="bar">
+        <div class="identity">
+          <span class="mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="11" height="11" rx="3" fill="currentColor" fill-opacity="0.22"></rect>
+              <rect x="10" y="10" width="11" height="11" rx="3"></rect>
+            </svg>
+          </span>
+          <span class="brand">凯伊的香蕉苹果</span>
+          <span class="model">BRIA RMBG 3.0</span>
+        </div>
+        <div id="account" class="access" hidden>
+          <button id="settings" class="button quiet" type="button" aria-label="API 设置">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            <span class="btn-label">API 设置</span>
+          </button>
+          <button id="logout" class="text-button" type="button">退出登录</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <p id="sessionWait" role="status">正在检查登录状态…</p>
+
+  <main id="signIn" class="login-wrap" hidden>
+    <form id="loginForm" class="login-card glass-surface" method="post">
+      <div class="login-emblem" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="10" rx="3"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+      </div>
+      <h1>登录抠图工作台</h1>
+      <p>首次登录后，这台设备可记住你一年。</p>
+      <label for="password">登录密码</label>
+      <div class="passbox">
+        <input id="password" type="password" placeholder="输入登录密码" autocomplete="current-password" autocapitalize="none" spellcheck="false" required>
+        <button id="reveal" class="text-button" type="button" aria-label="显示登录密码" aria-pressed="false">显示</button>
+      </div>
+      <p id="loginMessage" class="dialog-error" role="status" aria-live="polite"></p>
+      <button id="loginButton" class="button primary" type="submit">登录并记住此设备</button>
+    </form>
+  </main>
+
+  <main class="wrap" id="workspace" hidden>
+    <div class="hero">
+      <div>
+        <h1>移除图片背景</h1>
+        <p class="intro">支持 JPEG、PNG 和 WEBP，单张图片最大 50 MiB。</p>
+      </div>
+    </div>
+
+    <div class="work glass-surface">
+      <div class="panels">
+        <section class="panel" aria-labelledby="sourceTitle">
+          <div class="panel-head">
+            <h2 id="sourceTitle">原图</h2>
+            <div class="file-info" id="fileInfo" hidden>
+              <span id="fileName"></span><button class="text-button" id="replace" type="button">更换图片</button>
+            </div>
+          </div>
+          <input type="file" id="picker" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" hidden>
+          <button class="stage source empty" id="source" type="button" aria-label="选择图片">
+            <span id="uploadPrompt" class="upload-prompt">
+              <span class="photo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="4"></rect>
+                  <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                  <path d="M21 15l-5-5L5 21"></path>
+                </svg>
+              </span>
+              <span class="choose">选择图片</span>
+              <small class="paste-hint">或拖入图片，按 <kbd>Ctrl / ⌘</kbd> + <kbd>V</kbd> 粘贴</small>
+            </span>
+            <img id="original" alt="上传的原图" hidden>
+          </button>
+        </section>
+
+        <section class="panel" aria-labelledby="resultTitle">
+          <div class="panel-head">
+            <h2 id="resultTitle">抠图结果</h2>
+            <div class="result-controls">
+              <div class="bg-switcher" role="group" aria-label="预览底色">
+                <button class="bg-dot" type="button" data-bg="checker" aria-label="透明网格背景" aria-pressed="true" title="透明网格"></button>
+                <button class="bg-dot" type="button" data-bg="light" aria-label="纯白背景" aria-pressed="false" title="纯白背景"></button>
+                <button class="bg-dot" type="button" data-bg="dark" aria-label="深色背景" aria-pressed="false" title="深色背景"></button>
+              </div>
+              <span class="meta">透明 PNG</span>
+            </div>
+          </div>
+          <div id="resultStage" class="stage" data-bg="checker" aria-busy="false">
+            <div id="resultPrompt" class="empty-result">
+              <span class="swatch" aria-hidden="true"></span><span id="resultHint">等待抠图结果</span>
+            </div>
+            <img id="result" alt="透明背景抠图结果" hidden>
+          </div>
+        </section>
+      </div>
+
+      <div class="actions">
+        <p id="status" class="status" role="status" aria-live="polite">尚未选择图片</p>
+        <div class="buttons">
+          <button id="submit" class="button primary" type="button" disabled>开始抠图</button>
+          <a id="download" class="button primary" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            下载透明 PNG
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="settingsDialog" aria-labelledby="settingsTitle">
+    <div class="dialog-head">
+      <h2 id="settingsTitle">API 设置</h2>
+      <button id="closeSettings" class="close" aria-label="关闭设置" type="button">×</button>
+    </div>
+    <p id="sshHelp" class="dialog-copy">当前使用公网 HTTP。请通过 SSH 修改服务器 <code>/opt/bria-rmbg/.env</code> 中的 <code>BRIA_API_TOKEN</code> 并重启服务，或通过 SSH 隧道打开本页更换 Token。</p>
+    <form id="tokenForm" hidden>
+      <p class="dialog-copy">保存后，新的 Token 将用于下一张图片。</p>
+      <label for="newToken">新的 BRIA API Token</label>
+      <input id="newToken" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="1024">
+      <p id="settingsError" class="dialog-error" role="status" aria-live="polite"></p>
+      <button id="saveToken" class="button primary" type="submit">保存 Token</button>
+    </form>
+  </dialog>
+
+  <script>
+    const el = id => document.getElementById(id);
+    const password = el("password");
+    const picker = el("picker");
+    const source = el("source");
+    const dialog = el("settingsDialog");
+    const formats = new Set(["image/jpeg", "image/png", "image/webp"]);
+    const maxImageMiB = 50;
+    let selected = null;
+    let originalURL = "";
+    let resultURL = "";
+    let busy = false;
+    let signedIn = false;
+    let activeUpload = null;
+
+    /* Subtle Liquid Glass specular light tracking on pointer devices */
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.querySelectorAll(".glass-surface").forEach(surface => {
+        surface.addEventListener("pointermove", event => {
+          const rect = surface.getBoundingClientRect();
+          surface.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+          surface.style.setProperty("--my", `${event.clientY - rect.top}px`);
+        });
+      });
+    }
+
+    /* Result preview background switcher */
+    document.querySelectorAll(".bg-dot").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const mode = btn.dataset.bg;
+        el("resultStage").dataset.bg = mode;
+        document.querySelectorAll(".bg-dot").forEach(item => {
+          item.setAttribute("aria-pressed", String(item === btn));
+        });
+      });
+    });
+
+    try { localStorage.removeItem("bria-rmbg.access-password"); } catch {}
+    el("reveal").onclick = () => {
+      const show = password.type === "password";
+      password.type = show ? "text" : "password";
+      el("reveal").textContent = show ? "隐藏" : "显示";
+      el("reveal").setAttribute("aria-label", show ? "隐藏登录密码" : "显示登录密码");
+      el("reveal").setAttribute("aria-pressed", String(show));
+    };
+    function showSession(authenticated, message = "") {
+      signedIn = authenticated;
+      el("sessionWait").hidden = true;
+      el("account").hidden = el("workspace").hidden = !signedIn;
+      el("signIn").hidden = signedIn;
+      el("loginMessage").textContent = message;
+      password.value = "";
+      if (password.type === "text") el("reveal").click();
+      if (!signedIn && dialog.open) dialog.close();
+    }
+    el("loginForm").onsubmit = async event => {
+      event.preventDefault();
+      const button = el("loginButton");
+      if (button.disabled) return;
+      button.disabled = true;
+      el("loginMessage").textContent = "";
+      try {
+        const bytes = new TextEncoder().encode(password.value);
+        const response = await fetch("/api/session", {
+          method: "POST", headers: {"X-Access-Password": Array.from(bytes, b => String.fromCharCode(b)).join("")}
+        });
+        if (!response.ok) {
+          el("loginMessage").textContent = response.status === 401 ? "密码不正确，请重新输入。" : await errorText(response);
+          password.focus();
+          password.select();
+          return;
+        }
+        showSession(true);
+      } catch {
+        el("loginMessage").textContent = "无法连接服务器，请检查网络后重试。";
+      } finally {
+        button.disabled = false;
+      }
+    };
+    el("logout").onclick = async () => {
+      el("logout").disabled = true;
+      try {
+        const response = await fetch("/api/session", {method: "DELETE"});
+        if (!response.ok) { notice(await errorText(response), "error"); return; }
+        activeUpload?.abort();
+        releasePreviews();
+        selected = null;
+        render();
+        notice("尚未选择图片");
+        showSession(false);
+      } catch {
+        notice("退出失败，请检查网络后重试。", "error");
+      } finally {
+        el("logout").disabled = false;
+      }
+    };
+    async function restoreSession() {
+      try {
+        const response = await fetch("/api/session", {cache: "no-store"});
+        if (!response.ok) throw new Error("session");
+        showSession((await response.json()).authenticated === true);
+      } catch {
+        showSession(false, "无法读取登录状态，请检查网络后重试。");
+      }
+    }
+    function notice(text, kind = "") {
+      el("status").textContent = text;
+      el("status").dataset.kind = kind;
+    }
+    function render() {
+      const hasFile = Boolean(selected);
+      const done = Boolean(resultURL);
+      el("fileInfo").hidden = !hasFile;
+      el("uploadPrompt").hidden = hasFile;
+      el("original").hidden = !hasFile;
+      source.classList.toggle("empty", !hasFile);
+      source.setAttribute("aria-label", hasFile ? "重新选择图片" : "选择图片");
+      source.disabled = el("replace").disabled = busy;
+      el("resultStage").setAttribute("aria-busy", String(busy));
+      el("resultPrompt").hidden = done;
+      el("resultHint").textContent = busy ? "正在提取主体…" : "等待抠图结果";
+      el("result").hidden = !done;
+      el("submit").disabled = busy || !hasFile;
+      el("submit").hidden = done;
+      el("submit").textContent = busy ? "正在抠图…" : "开始抠图";
+      el("download").hidden = !done;
+    }
+    function releasePreviews() {
+      el("original").removeAttribute("src");
+      el("result").removeAttribute("src");
+      el("download").removeAttribute("href");
+      if (originalURL) URL.revokeObjectURL(originalURL);
+      if (resultURL) URL.revokeObjectURL(resultURL);
+      originalURL = resultURL = "";
+    }
+    function choose(file) {
+      if (!signedIn || busy || !file) return;
+      const namedImage = /\.(jpe?g|png|webp)$/i.test(file.name);
+      if (file.type ? !formats.has(file.type) : !namedImage) {
+        notice("请选择 JPEG、PNG 或 WEBP 图片。", "error");
+        return;
+      }
+      if (!file.size || file.size > maxImageMiB * 1024 * 1024) {
+        notice(file.size ? `图片超过 ${maxImageMiB} MiB，请缩小后重试。` : "这张图片是空文件。", "error");
+        return;
+      }
+      releasePreviews();
+      selected = file;
+      originalURL = URL.createObjectURL(file);
+      el("original").src = originalURL;
+      el("fileName").textContent = el("fileName").title = file.name || "粘贴图片";
+      notice("图片已就绪");
+      render();
+    }
+    el("original").onerror = () => {
+      if (!originalURL || busy) return;
+      releasePreviews();
+      selected = null;
+      notice("无法预览图片，请重新选择有效的图片。", "error");
+      render();
+    };
+    source.onclick = el("replace").onclick = () => picker.click();
+    picker.onchange = () => { choose(picker.files[0]); picker.value = ""; };
+    document.addEventListener("dragover", event => {
+      if (!event.dataTransfer.types.includes("Files")) return;
+      event.preventDefault();
+      source.classList.toggle("drag", signedIn && !busy && !dialog.open);
+      event.dataTransfer.dropEffect = !signedIn || busy || dialog.open ? "none" : "copy";
+    });
+    document.addEventListener("dragleave", event => {
+      if (!event.relatedTarget) source.classList.remove("drag");
+    });
+    document.addEventListener("drop", event => {
+      event.preventDefault();
+      source.classList.remove("drag");
+      if (!dialog.open) choose(event.dataTransfer.files[0]);
+    });
+    document.addEventListener("paste", event => {
+      if (!signedIn || dialog.open || busy) return;
+      const clipboard = event.clipboardData;
+      const file = Array.from(clipboard?.files || []).find(item => item.type.startsWith("image/"))
+        || Array.from(clipboard?.items || []).find(item => item.kind === "file" && item.type.startsWith("image/"))?.getAsFile();
+      if (file) { event.preventDefault(); choose(file); }
+    });
+    async function errorText(response) {
+      const data = await response.json().catch(() => ({}));
+      return typeof data.detail === "string" ? data.detail : "服务请求失败（HTTP " + response.status + "）。";
+    }
+    el("submit").onclick = async () => {
+      if (!signedIn || busy || !selected || resultURL) return;
+      busy = true;
+      activeUpload = new AbortController();
+      render();
+      notice("正在抠图，通常需要 5–15 秒…", "busy");
+      const timer = setTimeout(() => notice("仍在处理中，服务器最多等待 90 秒…", "busy"), 15000);
+      try {
+        const form = new FormData();
+        form.append("file", selected, selected.name || "粘贴图片");
+        const response = await fetch("/api/remove-bg", {method: "POST", body: form, signal: activeUpload.signal});
+        if (response.status === 401) {
+          notice("图片已就绪，可重新提交。");
+          showSession(false, "登录已失效，请重新登录。");
+          return;
+        }
+        if (!response.ok) {
+          notice(await errorText(response), "error");
+          return;
+        }
+        const blob = await response.blob();
+        if (blob.type !== "image/png" || !blob.size) throw new Error("invalid PNG");
+        resultURL = URL.createObjectURL(blob);
+        el("result").src = el("download").href = resultURL;
+        const stem = (selected.name || "粘贴图片").replace(/\.[^.]+$/, "") || "图片";
+        el("download").download = stem + "_nobg.png";
+        notice("抠图完成，可以下载透明 PNG。", "done");
+      } catch (error) {
+        if (error.name !== "AbortError") notice("未能取得抠图结果，请检查网络后重试。", "error");
+      } finally {
+        clearTimeout(timer);
+        activeUpload = null;
+        busy = false;
+        render();
+      }
+    };
+    el("settings").onclick = () => {
+      el("sshHelp").hidden = window.isSecureContext;
+      el("tokenForm").hidden = !window.isSecureContext;
+      el("settingsError").textContent = "";
+      dialog.showModal();
+      if (window.isSecureContext) el("newToken").focus();
+    };
+    el("closeSettings").onclick = () => dialog.close();
+    dialog.addEventListener("close", () => { el("newToken").value = ""; });
+    el("tokenForm").onsubmit = async event => {
+      event.preventDefault();
+      const message = el("settingsError");
+      const token = el("newToken").value.trim();
+      if (!token) { message.textContent = "请输入新的 API Token。"; return; }
+      const save = el("saveToken");
+      if (save.disabled) return;
+      save.disabled = true;
+      try {
+        const response = await fetch("/api/settings/token", {
+          method: "PUT", headers: {"Content-Type": "application/json"}, body: JSON.stringify({token})
+        });
+        if (response.status === 401) { showSession(false, "登录已失效，请重新登录。"); return; }
+        if (!response.ok) { message.textContent = await errorText(response); return; }
+        dialog.close();
+        notice("API Token 已保存，下一个任务将使用新配置。", "done");
+      } catch {
+        message.textContent = "无法连接服务器，请检查网络后重试。";
+      } finally {
+        save.disabled = false;
+      }
+    };
+    restoreSession();
+  </script>
+</body>
+</html>
